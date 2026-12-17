@@ -700,7 +700,7 @@
     async function initialiseAtmosphere({ forceRefresh = false } = {}) {
         /* Beim späteren Aktualisieren bleibt die bestehende Szene sichtbar. */
         if (!forceRefresh) {
-            body.dataset.weather = "neutral";
+            body.dataset.weather = "rain";
             body.dataset.dayPhase = neutralDayPhase();
             body.dataset.wind = "calm";
             body.dataset.atmosphere = "fallback";
