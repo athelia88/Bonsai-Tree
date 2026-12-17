@@ -1,0 +1,1546 @@
+/*
+    :root enthält globale CSS-Variablen.
+
+    Eigene Variablen beginnen hier mit --brand-.
+    Bootstrap-Variablen beginnen mit --bs-.
+*/
+:root {
+    /* Farben aus deinem Wireframe */
+    --brand-light: #c1e7cf;
+    --brand-dark: #2e7367;
+    --brand-dark-hover: #245d54;
+
+    /* RGB-Version für transparente Schatten */
+    --brand-dark-rgb: 46, 115, 103;
+
+    /* Einige globale Bootstrap-Einstellungen */
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #202629;
+    --bs-link-color: var(--brand-dark);
+    --bs-link-hover-color: var(--brand-dark-hover);
+    --bs-border-radius: 0.75rem;
+    --bs-border-radius-lg: 1.25rem;
+}
+
+/* Sanftes Scrollen beim Anklicken der Navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Grundeinstellungen der gesamten Seite */
+body {
+    margin: 0;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+/* NAVIGATION */
+
+.main-navigation {
+    padding: 18px 12px;
+    background-color: #ffffff;
+}
+
+/* Der hellgrüne Navigationsbalken */
+.nav-list {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+
+    list-style: none;
+    background-color: var(--brand-light);
+    border-radius: 18px;
+}
+
+/* Die einzelnen dunkelgrünen Navigationsbuttons */
+.nav-button {
+    display: block;
+    min-width: 125px;
+    padding: 11px 20px;
+
+    color: #ffffff;
+    background-color: var(--brand-dark);
+    border: 2px solid var(--brand-dark);
+    border-radius: 999px;
+
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Reaktion beim Darüberfahren mit der Maus */
+.nav-button:hover {
+    color: #ffffff;
+    background-color: var(--brand-dark-hover);
+    border-color: var(--brand-dark-hover);
+    transform: translateY(-2px);
+}
+
+/* Sichtbare Markierung bei Tastaturbedienung */
+.nav-button:focus-visible {
+    outline: 3px solid rgba(var(--brand-dark-rgb), 0.3);
+    outline-offset: 3px;
+}
+
+/* INHALTSBEREICHE */
+
+.feature-section {
+    /*
+        Verhindert, dass der Titel beim Anspringen von der
+        fixierten Navigation verdeckt wird.
+    */
+    scroll-margin-top: 145px;
+
+    min-height: 100vh;
+    padding: 90px 20px;
+
+    background-color: #ffffff;
+}
+
+/* Zentriert den Inhalt jedes Bereichs */
+.feature-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    text-align: center;
+}
+
+/* Titel über den Ausgaben */
+.feature-title {
+    position: relative;
+    margin: 0 0 12px;
+
+    color: var(--brand-dark);
+    font-weight: 600;
+}
+
+/* Locker gezeichnete doppelte Unterstreichung */
+.feature-title::after,
+.feature-title::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+
+    width: 72%;
+    height: 3px;
+
+    background-color: var(--brand-dark);
+    border-radius: 999px;
+    transform: translateX(-50%) rotate(-1deg);
+}
+
+/* Erste Linie */
+.feature-title::after {
+    bottom: -10px;
+}
+
+/* Zweite, leicht versetzte Linie */
+.feature-title::before {
+    bottom: -16px;
+    width: 68%;
+    transform: translateX(-48%) rotate(1deg);
+}
+
+/* Gemeinsame Fläche für Bilder, Werte, Liste und Karte */
+.result-box {
+    width: min(750px, 100%);
+    min-height: 360px;
+    padding: 28px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    background-color: #f2f4f3;
+    border: 2px dashed #aab5b1;
+    border-radius: var(--bs-border-radius-lg);
+}
+
+/* Text, solange noch keine Daten geladen wurden */
+.placeholder-text {
+    margin: 0;
+    color: #6c757d;
+}
+
+/* Katzenbild */
+.result-image {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Ergebnisbox mit einer Liste */
+.result-box-list {
+    align-items: flex-start;
+    overflow: visible;
+}
+
+/* Preis- und Wetterkarten */
+.data-card {
+    width: min(480px, 100%);
+    padding: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid var(--brand-light);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(var(--brand-dark-rgb), 0.12);
+}
+
+/* Grosse Werte wie Temperatur und Preis */
+.data-value {
+    margin: 8px 0;
+    color: var(--brand-dark);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+}
+
+/* Liste der Ladestationen */
+.charging-list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+    text-align: left;
+}
+
+.charging-item {
+    padding: 16px 18px;
+    background-color: #ffffff;
+    border-left: 5px solid var(--brand-dark);
+    border-radius: 10px;
+}
+
+.charging-item + .charging-item {
+    margin-top: 12px;
+}
+
+.charging-item strong {
+    color: var(--brand-dark);
+}
+
+/* KARTENBEREICH */
+
+.map-box {
+    padding: 0;
+}
+
+/* Das von JavaScript erzeugte iframe */
+.map-frame {
+    width: 100%;
+    height: 430px;
+    border: 0;
+}
+
+.source-note {
+    margin: -10px 0 0;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/*
+    EIGENE BOOTSTRAP-BUTTONKLASSE
+
+    Bootstrap liest diese Variablen für Normalzustand,
+    Hover, Fokus und Klick aus.
+*/
+.btn-brand {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--brand-dark);
+    --bs-btn-border-color: var(--brand-dark);
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--brand-dark-hover);
+    --bs-btn-hover-border-color: var(--brand-dark-hover);
+
+    --bs-btn-focus-shadow-rgb: var(--brand-dark-rgb);
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--brand-dark-hover);
+    --bs-btn-active-border-color: var(--brand-dark-hover);
+
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: var(--brand-dark);
+    --bs-btn-disabled-border-color: var(--brand-dark);
+
+    min-width: min(380px, 100%);
+    padding: 12px 24px;
+
+    font-weight: 600;
+}
+
+/* Fehlermeldungen */
+.error-message {
+    margin: 0;
+    color: #a32828;
+    font-weight: 600;
+}
+
+/* Anpassungen für Smartphones */
+@media (max-width: 700px) {
+    .main-navigation {
+        position: static;
+    }
+
+    .nav-list {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .nav-button {
+        min-width: 105px;
+        padding: 9px 14px;
+        font-size: 0.9rem;
+    }
+
+    .feature-section {
+        scroll-margin-top: 20px;
+        min-height: auto;
+        padding: 70px 14px;
+    }
+
+    .result-box {
+        min-height: 300px;
+        padding: 18px;
+    }
+
+    .map-box {
+        padding: 0;
+    }
+}
+
+/* =========================================================
+   WEICHER KISSEN-EFFEKT FÜR ALLE BUTTONS
+   ========================================================= */
+
+/*
+    Der untere, harte Schatten lässt den Button leicht erhöht
+    und dadurch wie ein weiches Kissen erscheinen.
+*/
+.btn-brand,
+.nav-button {
+    box-shadow:
+        0 7px 0 var(--brand-dark-hover),
+        0 12px 22px rgba(var(--brand-dark-rgb), 0.22);
+
+    transform-origin: center;
+    will-change: transform, box-shadow;
+}
+
+/*
+    Diese Klasse wird beim Klicken kurz per JavaScript hinzugefügt.
+*/
+.btn-brand.is-pressed,
+.nav-button.is-pressed {
+    animation: soft-button-press 320ms
+        cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/*
+    Der Button wird zuerst kleiner und federt anschliessend
+    sanft in seine normale Grösse zurück.
+*/
+@keyframes soft-button-press {
+    0% {
+        transform: scale(1) translateY(0);
+        box-shadow:
+            0 7px 0 var(--brand-dark-hover),
+            0 12px 22px rgba(var(--brand-dark-rgb), 0.22);
+    }
+
+    42% {
+        transform: scale(0.9) translateY(5px);
+        box-shadow:
+            0 2px 0 var(--brand-dark-hover),
+            0 5px 10px rgba(var(--brand-dark-rgb), 0.14);
+    }
+
+    72% {
+        transform: scale(1.035) translateY(-1px);
+        box-shadow:
+            0 8px 0 var(--brand-dark-hover),
+            0 14px 24px rgba(var(--brand-dark-rgb), 0.24);
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        box-shadow:
+            0 7px 0 var(--brand-dark-hover),
+            0 12px 22px rgba(var(--brand-dark-rgb), 0.22);
+    }
+}
+
+/* =========================================================
+   HERAUSSPRINGENDE EMOJIS
+   ========================================================= */
+
+/*
+    Die Emoji-Elemente werden von JavaScript erzeugt.
+    position: fixed ermöglicht das freie Bewegen über der Seite.
+*/
+.emoji-particle {
+    position: fixed;
+    z-index: 9999;
+
+    pointer-events: none;
+    user-select: none;
+
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1;
+
+    opacity: 0;
+
+    filter: drop-shadow(
+        0 4px 4px rgba(0, 0, 0, 0.18)
+    );
+
+    will-change: transform, opacity;
+
+    animation: emoji-jump 900ms
+        cubic-bezier(0.18, 0.75, 0.3, 1)
+        forwards;
+}
+
+/*
+    --end-x, --end-y und --rotation werden für jedes Emoji
+    zufällig durch JavaScript gesetzt.
+*/
+@keyframes emoji-jump {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            translate(0, 5px)
+            rotate(0deg)
+            scale(0.35);
+    }
+
+    18% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            translate(
+                calc(var(--end-x) * 0.18),
+                calc(var(--end-y) * 0.18)
+            )
+            rotate(calc(var(--rotation) * 0.18))
+            scale(1.15);
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            translate(var(--end-x), var(--end-y))
+            rotate(var(--rotation))
+            scale(0.8);
+    }
+}
+
+/*
+    Barrierefreiheit:
+
+    Wenn eine Person in ihrem Betriebssystem reduzierte
+    Bewegungen aktiviert hat, werden die Animationen abgeschaltet.
+*/
+@media (prefers-reduced-motion: reduce) {
+    .btn-brand,
+    .nav-button {
+        transition: none;
+    }
+
+    .btn-brand.is-pressed,
+    .nav-button.is-pressed,
+    .emoji-particle {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   HIGHCHARTS-WETTER-FRAME
+   ========================================================= */
+
+/*
+    Erweitert nur den Wetter-Frame.
+    Die allgemeine .result-box bleibt unverändert.
+*/
+.weather-frame {
+    position: relative;
+
+    /*
+        Entfernt das normale Innenpadding, weil Sidebar und
+        Diagramm die vollständige Fläche nutzen sollen.
+    */
+    padding: 0;
+
+    /*
+        Die bestehende Framehöhe wird beibehalten.
+        Falls deine result-box eine andere feste Höhe besitzt,
+        kannst du hier denselben Wert einsetzen.
+    */
+    height: 360px;
+    min-height: 360px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #58b8ad 0%,
+            #72c9bd 45%,
+            #9cdbca 100%
+        );
+
+    border-color: rgba(46, 115, 103, 0.45);
+}
+
+/*
+    Enthält den fixierten linken Bereich,
+    das Diagramm und die Hintergrundanimation.
+*/
+.weather-dashboard {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* =========================================================
+   FESTE INFORMATIONSSPALTE LINKS
+   ========================================================= */
+
+.weather-sidebar {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 18px;
+
+    /*
+        Der halbtransparente Hintergrund sorgt dafür,
+        dass die Werte trotz Animation gut lesbar bleiben.
+    */
+    background: rgba(20, 85, 82, 0.34);
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
+
+    /*
+        backdrop-filter erzeugt den modernen Glas-Effekt.
+    */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 8px 0 24px rgba(13, 78, 73, 0.13);
+}
+
+.weather-location {
+    margin: 0;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    opacity: 0.85;
+}
+
+.weather-current-icon {
+    margin: -4px 0;
+    font-size: 2.7rem;
+    line-height: 1;
+}
+
+.weather-current-temperature {
+    margin: 0;
+
+    font-size: 2.15rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.weather-current-description {
+    margin: 0 0 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.weather-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 8px;
+
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+}
+
+.weather-stat span {
+    opacity: 0.82;
+}
+
+.weather-stat strong {
+    white-space: nowrap;
+}
+
+.weather-source {
+    margin: 4px 0 0;
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   HIGHCHARTS-BEREICH RECHTS
+   ========================================================= */
+
+.weather-chart-area {
+    position: relative;
+    z-index: 3;
+
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+/* Highcharts füllt den gesamten rechten Bereich aus */
+#weatherChart {
+    width: 100%;
+    height: 100%;
+}
+
+/*
+    Gestaltet die horizontale Scrollbar, soweit der Browser
+    eine Anpassung unterstützt.
+*/
+.weather-chart-area {
+    scrollbar-color:
+        rgba(255, 255, 255, 0.75)
+        rgba(23, 100, 94, 0.2);
+
+    scrollbar-width: thin;
+}
+
+.weather-chart-area ::-webkit-scrollbar {
+    height: 8px;
+}
+
+.weather-chart-area ::-webkit-scrollbar-track {
+    background: rgba(23, 100, 94, 0.2);
+    border-radius: 999px;
+}
+
+.weather-chart-area ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+}
+
+/*
+    Darstellung von Wetter-Icon und Temperatur
+    direkt über der Temperaturkurve.
+*/
+.weather-chart-label {
+    display: block;
+    min-width: 46px;
+
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.05;
+
+    /*
+        Der Schatten verbessert die Lesbarkeit
+        über der bewegten Hintergrundanimation.
+    */
+    text-shadow: 0 2px 5px rgba(13, 75, 72, 0.55);
+}
+
+.weather-chart-icon {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1.3rem;
+}
+
+.weather-chart-temperature {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   WETTER-HINTERGRUNDANIMATION
+   ========================================================= */
+
+.weather-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    /*
+        Die Animation bleibt sichtbar, aber dezent genug,
+        damit Daten und Diagramm lesbar bleiben.
+    */
+    opacity: 0.28;
+}
+
+/* Animierte Sonne */
+.weather-background-sun {
+    position: absolute;
+    top: 35px;
+    right: 70px;
+
+    width: 125px;
+    height: 125px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 245, 165, 0.95) 0%,
+            rgba(255, 222, 92, 0.75) 35%,
+            rgba(255, 222, 92, 0) 72%
+        );
+
+    border-radius: 50%;
+    animation: weather-sun-pulse 4s ease-in-out infinite;
+}
+
+@keyframes weather-sun-pulse {
+    0%,
+    100% {
+        transform: scale(0.9) rotate(0deg);
+        opacity: 0.55;
+    }
+
+    50% {
+        transform: scale(1.16) rotate(12deg);
+        opacity: 0.9;
+    }
+}
+
+/* Animierte Hintergrundwolken */
+.weather-background-cloud {
+    position: absolute;
+
+    color: #ffffff;
+    font-size: 6rem;
+
+    filter: blur(1px);
+    animation: weather-cloud-move 18s linear infinite;
+}
+
+.weather-background-cloud:nth-child(1) {
+    top: 10px;
+    left: -140px;
+}
+
+.weather-background-cloud:nth-child(2) {
+    top: 150px;
+    left: -220px;
+
+    font-size: 8rem;
+    animation-delay: -9s;
+    animation-duration: 25s;
+}
+
+@keyframes weather-cloud-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(1050px);
+    }
+}
+
+/* Regentropfen */
+.weather-rain-drop {
+    position: absolute;
+    top: -30px;
+    left: var(--particle-x);
+
+    width: 2px;
+    height: 18px;
+
+    background: rgba(220, 247, 255, 0.95);
+    border-radius: 999px;
+
+    animation:
+        weather-rain-fall
+        var(--particle-duration)
+        linear
+        var(--particle-delay)
+        infinite;
+}
+
+@keyframes weather-rain-fall {
+    from {
+        transform: translateY(-40px) rotate(12deg);
+    }
+
+    to {
+        transform: translateY(460px) rotate(12deg);
+    }
+}
+
+/* Schneeflocken */
+.weather-snowflake {
+    position: absolute;
+    top: -30px;
+    left: var(--particle-x);
+
+    color: #ffffff;
+    font-size: var(--particle-size);
+
+    animation:
+        weather-snow-fall
+        var(--particle-duration)
+        linear
+        var(--particle-delay)
+        infinite;
+}
+
+@keyframes weather-snow-fall {
+    0% {
+        transform: translate(0, -30px) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(30px, 220px) rotate(180deg);
+    }
+
+    100% {
+        transform: translate(-15px, 450px) rotate(360deg);
+    }
+}
+
+/* Fehlermeldung im farbigen Wetter-Frame */
+.weather-frame .error-message {
+    position: relative;
+    z-index: 5;
+
+    max-width: 430px;
+    padding: 18px;
+
+    color: #ffffff;
+    background: rgba(123, 36, 36, 0.72);
+    border-radius: 12px;
+}
+
+/*
+    Nutzer mit der Systemeinstellung "Bewegung reduzieren"
+    sehen das Design ohne laufende Wetteranimationen.
+*/
+@media (prefers-reduced-motion: reduce) {
+    .weather-background-sun,
+    .weather-background-cloud,
+    .weather-rain-drop,
+    .weather-snowflake {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   MOBILE DARSTELLUNG
+   ========================================================= */
+
+@media (max-width: 700px) {
+    /*
+        Auf kleinen Displays steht die Übersicht oben.
+        Das Diagramm bleibt darunter horizontal scrollbar.
+    */
+    .weather-frame {
+        height: 530px;
+        min-height: 530px;
+    }
+
+    .weather-dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: 170px minmax(0, 1fr);
+    }
+
+    .weather-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-content: center;
+        gap: 6px;
+
+        padding: 12px;
+
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .weather-location,
+    .weather-current-description,
+    .weather-source {
+        grid-column: 1 / -1;
+    }
+
+    .weather-current-icon {
+        font-size: 2rem;
+    }
+
+    .weather-current-temperature {
+        font-size: 1.7rem;
+    }
+
+    .weather-stat {
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+/* =========================================================
+   LADESTATIONEN-FRAME
+   ========================================================= */
+
+.charging-frame {
+    position: relative;
+
+    width: min(940px, 100%);
+    height: 430px;
+    padding: 14px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(144, 232, 204, 0.7),
+            transparent 36%
+        ),
+        linear-gradient(
+            135deg,
+            #4aa99b 0%,
+            #68bdae 48%,
+            #91d3c0 100%
+        );
+
+    border-color: rgba(46, 115, 103, 0.45);
+}
+
+/*
+    Dreiteilige Aufteilung:
+
+    Abschnitt 1: ungefähr 24 %
+    Abschnitt 2: ungefähr 57 %
+    Abschnitt 3: ungefähr 19 %
+*/
+.charging-layout {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 0.85fr)
+        minmax(340px, 2fr)
+        minmax(150px, 0.65fr);
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Gemeinsamer Glas-Effekt aller drei Abschnitte */
+.charging-glass {
+    min-width: 0;
+    padding: 16px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.19);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 14px 30px rgba(17, 85, 78, 0.16);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.charging-panel-title {
+    margin: 0 0 10px;
+
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(15, 79, 73, 0.25);
+}
+
+.charging-label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* PLZ- und Suchfeld */
+.charging-input {
+    width: 100%;
+    padding: 10px 12px;
+
+    color: #194f49;
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 11px;
+    outline: none;
+
+    font: inherit;
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.charging-input:focus {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 0 0 3px rgba(46, 115, 103, 0.25),
+        0 8px 18px rgba(19, 82, 76, 0.15);
+}
+
+/* =========================================================
+   RADIUS-CHECKBOXEN
+   ========================================================= */
+
+.radius-fieldset {
+    display: grid;
+    gap: 8px;
+
+    margin: 16px 0 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.radius-fieldset legend {
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.radius-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 10px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.radius-option:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateX(2px);
+}
+
+/* Das ursprüngliche Checkbox-Feld wird unsichtbar */
+.radius-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Eigene sichtbare Checkbox */
+.radius-checkmark {
+    display: grid;
+    place-items: center;
+
+    width: 18px;
+    height: 18px;
+
+    flex: 0 0 18px;
+
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 5px;
+}
+
+/* Haken für ausgewählte Radien */
+.radius-checkbox:checked + .radius-checkmark {
+    background: var(--brand-dark);
+}
+
+.radius-checkbox:checked + .radius-checkmark::after {
+    content: "✓";
+
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* Sichtbarer Tastaturfokus */
+.radius-checkbox:focus-visible + .radius-checkmark {
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESULTATBEREICH
+   ========================================================= */
+
+.charging-result-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.charging-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+#chargingResultSummary {
+    margin: -5px 0 0;
+
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.72rem;
+    text-align: left;
+}
+
+.charging-live-dot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 7px;
+
+    color: #ffffff;
+    background: rgba(18, 84, 76, 0.25);
+    border-radius: 999px;
+
+    font-size: 0.62rem;
+    white-space: nowrap;
+}
+
+.charging-live-dot span {
+    width: 7px;
+    height: 7px;
+
+    background: #b8ffae;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px #b8ffae;
+    animation: charging-live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes charging-live-pulse {
+    0%,
+    100% {
+        transform: scale(0.85);
+        opacity: 0.65;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Nur die Resultatliste scrollt */
+.charging-results {
+    min-height: 0;
+    padding-right: 5px;
+
+    flex: 1;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        rgba(255, 255, 255, 0.72)
+        rgba(20, 85, 79, 0.15);
+}
+
+.charging-placeholder,
+.charging-status {
+    display: grid;
+    place-items: center;
+
+    min-height: 220px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+/* Einzelne Ladestationskachel */
+.charging-card {
+    padding: 13px;
+
+    color: #1d514c;
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 13px;
+
+    box-shadow: 0 8px 18px rgba(20, 87, 80, 0.12);
+
+    text-align: left;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.charging-card + .charging-card {
+    margin-top: 9px;
+}
+
+.charging-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 22px rgba(20, 87, 80, 0.19);
+}
+
+.charging-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.charging-card h4 {
+    margin: 0;
+
+    color: var(--brand-dark);
+    font-size: 0.92rem;
+}
+
+.charging-distance {
+    padding: 4px 7px;
+
+    flex: 0 0 auto;
+
+    color: #ffffff;
+    background: var(--brand-dark);
+    border-radius: 999px;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.charging-address {
+    margin: 6px 0;
+
+    color: #3e625e;
+    font-size: 0.75rem;
+}
+
+.charging-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.charging-badge {
+    padding: 4px 7px;
+
+    color: #2a625b;
+    background: rgba(193, 231, 207, 0.7);
+    border-radius: 7px;
+
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.charging-map-link {
+    display: inline-block;
+    margin-top: 7px;
+
+    color: var(--brand-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.charging-map-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   AKTIONSBEREICH
+   ========================================================= */
+
+.charging-action-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.charging-action-button {
+    min-width: 0;
+    width: 100%;
+    padding: 9px 10px;
+
+    font-size: 0.72rem;
+    white-space: normal;
+}
+
+.specific-search-panel {
+    padding-top: 4px;
+}
+
+.specific-search-panel label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.specific-search-panel small {
+    display: block;
+    margin-top: 6px;
+
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.62rem;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   DEZENTE TECHNOLOGIE-ANIMATION
+   ========================================================= */
+
+.charging-ambient {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.charging-ambient::before,
+.charging-ambient::after {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(220, 255, 244, 0.5),
+            transparent
+        );
+
+    animation: charging-circuit-line 9s linear infinite;
+}
+
+.charging-ambient::before {
+    top: 28%;
+    left: -430px;
+}
+
+.charging-ambient::after {
+    top: 74%;
+    left: -430px;
+    animation-delay: -4.5s;
+}
+
+@keyframes charging-circuit-line {
+    to {
+        transform: translateX(1450px);
+    }
+}
+
+.charging-ambient span {
+    position: absolute;
+
+    color: rgba(255, 255, 255, 0.12);
+    font-size: 2.2rem;
+
+    animation: charging-icon-float 15s ease-in-out infinite;
+}
+
+.charging-ambient span:nth-child(1) {
+    top: 8%;
+    left: 8%;
+}
+
+.charging-ambient span:nth-child(2) {
+    top: 67%;
+    left: 24%;
+    animation-delay: -3s;
+}
+
+.charging-ambient span:nth-child(3) {
+    top: 16%;
+    left: 58%;
+    animation-delay: -6s;
+}
+
+.charging-ambient span:nth-child(4) {
+    top: 70%;
+    left: 76%;
+    animation-delay: -9s;
+}
+
+.charging-ambient span:nth-child(5) {
+    top: 32%;
+    left: 91%;
+    animation-delay: -12s;
+}
+
+@keyframes charging-icon-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-16px) rotate(7deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .charging-ambient::before,
+    .charging-ambient::after,
+    .charging-ambient span,
+    .charging-live-dot span {
+        animation: none;
+    }
+}
+
+/* Mobile Darstellung */
+@media (max-width: 850px) {
+    .charging-frame {
+        height: auto;
+        min-height: 900px;
+    }
+
+    .charging-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 430px auto;
+    }
+
+    .charging-filter-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 14px;
+    }
+
+    .charging-filter-panel .charging-panel-title,
+    .radius-fieldset {
+        grid-column: 1 / -1;
+    }
+
+    .radius-fieldset {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/*
+    Stellt sicher, dass auch die beiden verbleibenden
+    Tankstellenbuttons den Kissen-Effekt erhalten.
+*/
+#chargingButton.is-pressed,
+#resetChargingButton.is-pressed {
+    animation: soft-button-press 320ms
+        cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =========================================================
+   BEWERBUNGS-NAVIGATION UNTER DER HAUPTNAVIGATION
+   ========================================================= */
+
+.application-subnav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 3px 16px 0;
+
+    color: #202629;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.application-subnav a {
+    color: var(--brand-dark);
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.application-subnav a:hover {
+    color: var(--brand-dark-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.application-subnav a:focus-visible {
+    outline: 3px solid rgba(var(--brand-dark-rgb), 0.25);
+    outline-offset: 4px;
+    border-radius: 4px;
+}

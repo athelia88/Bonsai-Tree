@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="de">
+<head>
+
+    <!--Zeichencodierung damit à, ü etc. funktionieren.-->
+    <meta charset="utf-8">
+
+    <!--Korrekte Darstellung auf Smartphones und Tablets-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ZENITH – The Living Interface</title>
+
+    <!--Zuerst Bootstrap-->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bestehende Funktions-Styles bleiben erhalten -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Neue visuelle ZENITH-Ebene -->
+    <link rel="stylesheet" href="scene.css">
+</head>
+
+<body class="zenith-page" data-scene="home">
+    <a class="skip-link" href="#zenith-home">Direkt zum Inhalt</a>
+
+    <!--
+        Ruhige, rein dekorative Bonsai-Szene. Sie liegt hinter allen
+        Bedienelementen und kann deshalb niemals Klicks blockieren.
+    -->
+    <div class="zenith-scene" aria-hidden="true">
+        <div class="zenith-ambient zenith-ambient-back"></div>
+        <div class="zenith-moon"></div>
+        <div class="zenith-light-rays"></div>
+
+        <div class="zenith-bonsai-wrap">
+            <img
+                class="zenith-bonsai-art"
+                src="assets/zenith-bonsai.png"
+                alt=""
+            >
+            <div class="zenith-bonsai-shadow"></div>
+        </div>
+
+        <div id="zenithParticlesBack" class="zenith-particles zenith-particles-back"></div>
+        <div id="zenithParticlesFront" class="zenith-particles zenith-particles-front"></div>
+        <div class="zenith-ambient zenith-ambient-front"></div>
+    </div>
+
+    <!-- Schwebende Liquid-Glass-Navigation -->
+    <nav class="main-navigation zenith-navigation" aria-label="Hauptnavigation">
+        <a class="zenith-brand" href="#zenith-home" data-scene-target="home">
+            <span class="zenith-brand-mark" aria-hidden="true"></span>
+            <span>
+                <strong>ZENITH</strong>
+                <small>The Living Interface</small>
+            </span>
+        </a>
+
+        <button
+            class="zenith-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="zenithMenu"
+        >
+            <span></span><span></span><span></span>
+            <span class="visually-hidden">Navigation öffnen</span>
+        </button>
+
+        <div id="zenithMenu" class="zenith-menu">
+            <ul class="nav-list">
+                <li>
+                    <a class="nav-button" href="#katze" data-scene-target="katze">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8 3.8 3.5 8 6.2A8 8 0 0 1 16 6l4.2-2.5L19 8.2A8 8 0 1 1 5 8Z"/><path d="M8.5 12h.01M15.5 12h.01M9 16c1.9 1.3 4.1 1.3 6 0"/></svg>
+                        <span>Katze</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-button" href="#bitcoin" data-scene-target="bitcoin">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h6.5a3.5 3.5 0 0 1 0 7H8m0 0h7a3.5 3.5 0 0 1 0 7H8m3-16v20m4-20v3M7 4h3M7 18h3"/></svg>
+                        <span>Bitcoin</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-button" href="#wetter" data-scene-target="wetter">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 18h9a4 4 0 0 0 .3-8A6 6 0 0 0 6 11.2 3.5 3.5 0 0 0 8 18Z"/><path d="M8 4V2m-4.2 4L2.4 4.6M12 5.2l1.4-1.4"/></svg>
+                        <span>Wetter</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-button" href="#strom" data-scene-target="strom">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-7 12h6l-1 8 7-12h-6l1-8Z"/></svg>
+                        <span>Strom</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-button" href="#karte" data-scene-target="karte">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>
+                        <span>Karte</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Lernende bleibt bewusst als nicht-funktionaler Hinweis sichtbar. -->
+            <div class="application-subnav" aria-label="Bewerbungen">
+                <a class="application-link" href="Bewerbung.html">
+                    Bewerbung Praktikum
+                </a>
+                <span class="application-coming-soon">Lernende · bald verfügbar</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="zenith-stage">
+        <!-- Startszene bleibt jederzeit über Logo, Escape oder Schliessen erreichbar. -->
+        <section id="zenith-home" class="zenith-home is-active" aria-labelledby="zenithTitle">
+            <div class="zenith-home-copy">
+                <p class="zenith-eyebrow">Digital nature · live data</p>
+                <h1 id="zenithTitle">Explore the living interface.</h1>
+                <p>
+                    Fünf Datenwelten ruhen in den Ästen eines digitalen Bonsais.
+                    Wähle einen Bereich und tauche sanft in seine Ebene ein.
+                </p>
+                <button class="zenith-primary-action" type="button" data-scene-target="katze">
+                    Erlebnis starten
+                </button>
+            </div>
+
+            <p class="zenith-scroll-hint" aria-hidden="true">
+                Wähle einen Ast
+            </p>
+        </section>
+
+        <div id="zenithLiveRegion" class="visually-hidden" aria-live="polite"></div>
+
+        <!--Katzenbild -->
+        <section id="katze" class="feature-section zenith-panel" aria-hidden="true">
+            <div class="container feature-content">
+                <h2 class="feature-title">Zufälliges Katzenbild</h2>
+
+        <!-- Der Platzhalter wird später mit einem Bild gefüllt -->
+            <div id="catOutput" class="result-box">
+                <p id="catStatus" class="placeholder-text">
+                    Klicke auf den Button, um ein Katzenbild zu laden.
+                </p>
+
+                <!-- hidden bedeutet, dass das Bild zunächst unsichtbar ist -->
+                    <img
+                        id="catImage"
+                        class="result-image"
+                        src=""
+                        alt="Zufällig geladenes Katzenbild"
+                        hidden
+                    >
+                </div>
+
+            <!--Button für Katzenbild-->
+
+            <button id="catButton" class="btn btn-brand" type="button">
+                    Katzenbild laden
+                </button>
+            </div>
+        </section>
+
+        <!--Bitcoin-Section-->
+
+         <section id="bitcoin" class="feature-section zenith-panel" aria-hidden="true">
+            <div class="container feature-content">
+                <h2 class="feature-title">Aktueller Bitcoin-Preis</h2>
+
+                <!-- aria-live lässt neue Resultate auch von Screenreadern vorlesen -->
+                <div
+                    id="bitcoinOutput"
+                    class="result-box"
+                    aria-live="polite"
+                >
+                    <p class="placeholder-text">
+                        Hier erscheinen die Preise in USD und CHF.
+                    </p>
+                </div>
+
+                <button id="bitcoinButton" class="btn btn-brand" type="button">
+                    Bitcoin-Preis laden
+                </button>
+            </div>
+        </section>
+
+
+        <!--Wetter-Section-->
+        <section id="wetter" class="feature-section zenith-panel" aria-hidden="true">
+            <div class="container feature-content">
+                <h2 class="feature-title">
+                Aktuelles Wetter in Zürich
+                </h2>
+
+        <!--
+            weather-frame erweitert den bisherigen result-box-Stil.
+            Grösse und Position des Frames bleiben erhalten.
+        -->
+            <div
+                id="weatherOutput"
+                class="result-box weather-frame"
+                aria-live="polite"
+        >
+                <p class="placeholder-text">
+                Hier erscheinen die Wetterdaten der nächsten fünf Tage.
+                </p>
+            </div>
+
+            <!-- Der bestehende Button bleibt unverändert -->
+            <button
+                id="weatherButton"
+                class="btn btn-brand"
+                type="button"
+        >
+            Wetter laden
+            </button>
+    </div>
+</section>
+
+
+<!-- STROM-TANKSTELLEN -->
+<section id="strom" class="feature-section zenith-panel" aria-hidden="true">
+    <div class="container feature-content">
+        <h2 class="feature-title">
+            Strom-Tankstellen in der Nähe
+        </h2>
+
+        <!--
+            Der äussere Frame behält die bekannte result-box-Klasse.
+            charging-frame ergänzt das neue dreiteilige Design.
+        -->
+        <div
+            id="chargingOutput"
+            class="result-box charging-frame"
+        >
+            <!-- Dezente Hintergrundanimation -->
+            <div class="charging-ambient" aria-hidden="true">
+                <span>⚡</span>
+                <span>🚗</span>
+                <span>🔌</span>
+                <span>◉</span>
+                <span>⚡</span>
+            </div>
+
+            <div class="charging-layout">
+                <!-- ABSCHNITT 1: PLZ UND RADIUS -->
+                <section class="charging-glass charging-filter-panel">
+                    <h3 class="charging-panel-title">
+                        Standort
+                    </h3>
+
+                    <label
+                        class="charging-label"
+                        for="postalCodeInput"
+                    >
+                        Schweizer PLZ
+                    </label>
+
+                    <input
+                        id="postalCodeInput"
+                        class="charging-input"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="postal-code"
+                        maxlength="4"
+                        pattern="[0-9]{4}"
+                        placeholder="z. B. 8400"
+                    >
+
+                    <fieldset class="radius-fieldset">
+                        <legend>Maximaler Umkreis</legend>
+
+                        <label class="radius-option">
+                            <input
+                                class="radius-checkbox"
+                                type="checkbox"
+                                data-radius="3"
+                                checked
+                            >
+
+                            <span class="radius-checkmark"></span>
+                            <span>3 km</span>
+                        </label>
+
+                        <label class="radius-option">
+                            <input
+                                class="radius-checkbox"
+                                type="checkbox"
+                                data-radius="5"
+                                checked
+                            >
+
+                            <span class="radius-checkmark"></span>
+                            <span>5 km</span>
+                        </label>
+
+                        <label class="radius-option">
+                            <input
+                                class="radius-checkbox"
+                                type="checkbox"
+                                data-radius="10"
+                            >
+
+                            <span class="radius-checkmark"></span>
+                            <span>10 km</span>
+                        </label>
+
+                        <label class="radius-option">
+                            <input
+                                class="radius-checkbox"
+                                type="checkbox"
+                                data-radius="15"
+                            >
+
+                            <span class="radius-checkmark"></span>
+                            <span>15 km</span>
+                        </label>
+                    </fieldset>
+                </section>
+
+                <!-- ABSCHNITT 2: RESULTATE -->
+                <section class="charging-glass charging-result-panel">
+                    <div class="charging-result-header">
+                        <div>
+                            <h3 class="charging-panel-title">
+                                Ladestationen
+                            </h3>
+
+                            <p id="chargingResultSummary">
+                                PLZ und Umkreis auswählen
+                            </p>
+                        </div>
+
+                        <span class="charging-live-dot">
+                            <span></span>
+                            BFE-Daten
+                        </span>
+                    </div>
+
+                    <!--
+                        Nur dieser Bereich scrollt vertikal.
+                        Der restliche Frame bleibt stehen.
+                    -->
+                    <div
+                        id="chargingResults"
+                        class="charging-results"
+                        aria-live="polite"
+                    >
+                        <p class="charging-placeholder">
+                            Gib links eine PLZ ein und klicke
+                            anschliessend auf „Ladestationen laden“.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ABSCHNITT 3: AKTIONEN -->
+            <aside class="charging-glass charging-action-panel">
+                <div>
+                    <p class="charging-panel-kicker">
+                        Aktionen
+                    </p>
+
+                    <h3 class="charging-panel-title">
+                        Suche anpassen
+                    </h3>
+                </div>
+
+                <button
+                    id="resetChargingButton"
+                    class="btn btn-brand charging-small-button"
+                    type="button"
+                >
+                    Angaben zurücksetzen
+                </button>
+            </aside>
+            </div>
+        </div>
+
+        <!-- Der bisherige Hauptbutton bleibt erhalten -->
+        <button
+            id="chargingButton"
+            class="btn btn-brand"
+            type="button"
+        >
+            Ladestationen laden
+        </button>
+    </div>
+</section>
+
+        <!--Karte-Section-->
+        <section id="karte" class="feature-section zenith-panel" aria-hidden="true">
+            <div class="container feature-content">
+                <h2 class="feature-title">Kartenausschnitt von Zürich</h2>
+
+                <div id="mapOutput" class="result-box map-box">
+                    <p id="mapPlaceholder" class="placeholder-text">
+                        Hier wird der Kartenausschnitt angezeigt.
+                    </p>
+                </div>
+
+                <button id="mapButton" class="btn btn-brand" type="button">
+                    Karte laden
+                </button>
+
+                <p class="source-note">
+                    Kartendaten:
+                    <a
+                        href="https://www.openstreetmap.org/copyright"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        © OpenStreetMap-Mitwirkende
+                    </a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+
+<!-- Bootstrap-Funktionen -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Highcharts muss vor app.js geladen werden -->
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.0/highcharts.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.0/modules/accessibility.js"></script>
+
+<!-- Eigener Code zuletzt -->
+<script src="app.js"></script>
+
+<!-- Zentrale Szenensteuerung – bewusst nach der bestehenden API-Logik -->
+<script src="scene.js"></script>
+
+</body>
+</html>
