@@ -21,6 +21,20 @@ Diese Version ist ein Frontend-Redesign der bestehenden API-Webseite. Die vorhan
 - `scene.js`: zentrale Szenensteuerung, Navigation, Fokusmanagement, Partikel und Parallax
 - `assets/zenith-bonsai.png`: lokales Bonsai-Asset mit Alpha-Kanal
 
+## Living-Bonsai-Erweiterung
+
+- Interaktives golden-grünes Fortune Leaf direkt am Baum
+- Organische Ablöse-, Wind- und Fluganimation bis zur Liquid-Glass-Karte
+- 36 zufällige inspirierende, humorvolle und poetische Botschaften
+- Touch-, Tastatur- und Escape-Bedienung der Glückskarte
+- Automatische Wetteratmosphäre für Zürich über einen separaten, einmaligen Open-Meteo-Aufruf
+- 15-Minuten-Cache innerhalb der Browsersitzung
+- Wetterzustände: klar, bewölkt, Regen, Schnee und Gewitter
+- Automatische Tagesphasen für `Europe/Zurich` mit Sonnenauf- und -untergang
+- Wetterabhängige Windstärke des vorhandenen Bonsai-Layers
+- Bestehende Blätter und Lichtpartikel bleiben unverändert erhalten
+- Dekorative Wetteranimationen pausieren, wenn sie nicht aktiv oder der Tab ausgeblendet ist
+
 ## Bedienung
 
 - Logo: zurück zur Startszene
@@ -41,6 +55,8 @@ Die sechs unveränderten Ausgangsdateien liegen zusätzlich unter `original-back
 - Hashvergleich: `app.js` und `Bewerbung.js` unverändert
 - Kontrolle, dass der Webhook unverändert geblieben ist
 - Kontrolle des PNG-Alpha-Kanals des Bonsai-Assets
+- Live-Prüfung der neuen Open-Meteo-Antwort für Zürich inklusive Wettercode, Wind, Sonnenaufgang und Sonnenuntergang
+- Kontrolle von 36 hinterlegten Glücksbotschaften
 - Visueller Chrome-Render der Desktop-Startszene
 - Visueller Chrome-Render eines geöffneten Katzen-Panels
 - Visueller Chrome-Render der Bewerbungsseite
